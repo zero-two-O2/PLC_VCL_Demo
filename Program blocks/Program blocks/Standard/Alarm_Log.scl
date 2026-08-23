@@ -1,0 +1,131 @@
+﻿FUNCTION "Alarm_Log" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   VAR_TEMP 
+      i : Int;
+      No_Of_DWords : Int;
+      Prev_Map_offset : DWord;
+      Return : Int;
+      Current_Time {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+      alarm : Bool;
+      WrtAddrPointer : Int;
+      itr : Int;
+      No_of_Alarms : Int;
+      BufferSize : Int;
+      CrntAlarmSts : Bool;
+      PtrNo : Int;
+      Alarm_Byte : Byte;
+      Prv_ALarm_Byte : Byte;
+      j : Int;
+   END_VAR
+
+
+BEGIN
+	#BufferSize := "Alarm_Log_PrcsDB".BufferSize;
+	IF "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt < "Alarm_Log_PrcsDB".BufferSize AND "Alarm_Log_PrcsDB".No_of_Alarms <> 0 AND NOT "Alarm_Log_PrcsDB".StopLog THEN
+	    
+	    FOR #i := 0 TO (BYTE_TO_INT("Alarm_Log_PrcsDB".AlarmByteCount) - 1) DO
+	        #Alarm_Byte := PEEK_BYTE(area := 16#84, byteOffset := #i, dbNumber := 17);
+	        #Prv_ALarm_Byte := PEEK_BYTE(area := 16#84, byteOffset := #i + 52, dbNumber := 1);
+	        IF #Alarm_Byte <> #Prv_ALarm_Byte THEN
+	            FOR #j := 0 TO 7 DO
+	                #CrntAlarmSts := PEEK_BOOL(area := 16#84, dbNumber := 17, byteOffset := #i, bitOffset := #j);
+	                IF (#CrntAlarmSts <> "Alarm_Log_PrcsDB".Prv_Sts[#i * 8 + #j]) AND NOT "Alarm_Log_PrcsDB".Mask_AlarmSts[#i * 8 + #j] THEN
+	                    
+	                    
+	                    #PtrNo := "Alarm_Log_PrcsDB".Write_Address;
+	                    "Alarm_Log_PrcsDB".Prv_Sts[#i * 8 + #j] := #CrntAlarmSts;
+	                    #Return := RD_LOC_T(OUT => "Alarm_Log_PrcsDB".Tm[#PtrNo]);
+	                    "Alarm_Log_PrcsDB".Code[#PtrNo] := #i * 8 + #j;
+	                    "Alarm_Log_PrcsDB".Sts[#PtrNo] := #CrntAlarmSts;
+	                    "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt := "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt + 1;
+	                    "Alarm_Log_PrcsDB".Write_Address := "Alarm_Log_PrcsDB".Write_Address + 1;
+	                    IF "Alarm_Log_PrcsDB".Write_Address >= #BufferSize THEN
+	                        "Alarm_Log_PrcsDB".Write_Address := 0;
+	                    END_IF;
+	                    
+	                    
+	                    IF "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt >= #BufferSize THEN
+	                        GOTO END;
+	                    END_IF;
+	                    
+	                END_IF;
+	            END_FOR;
+	        END_IF;
+	    END_FOR;
+	END_IF;
+	END:
+	#i := 0;
+	
+	IF "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt > 0 AND NOT ("Alarm_Log_PrcsDB".HMI_Alarm_Log_Trigger) AND NOT ("Alarm_Log_PrcsDB".Dsbl_Trg) THEN
+	    
+	    #PtrNo := "Alarm_Log_PrcsDB".Read_Address;
+	    "Alarm_Log_PrcsDB".To_HMI_Alarm_Code := "Alarm_Log_PrcsDB".Code[#PtrNo];
+	    "Alarm_Log_PrcsDB".To_HMI_Alarm_Time := "Alarm_Log_PrcsDB"."Tm"[#PtrNo];
+	    "Alarm_Log_PrcsDB".To_HMI_AlarmSts := "Alarm_Log_PrcsDB".Sts[#PtrNo];
+	    
+	    "Alarm_Log_PrcsDB".TimeDiff := T_DIFF(IN1 := "Alarm_Log_PrcsDB".To_HMI_Alarm_Time, IN2 := "Alarm_Log_PrcsDB".H2P_Alarm_Time);
+	    IF "Alarm_Log_PrcsDB".TimeDiff <= t#1ms AND "Alarm_Log_PrcsDB".H2P_Alarm_Code = "Alarm_Log_PrcsDB".To_HMI_Alarm_Code THEN
+	        "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt := "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt - 1;
+	        "Alarm_Log_PrcsDB".Read_Address := "Alarm_Log_PrcsDB".Read_Address + 1;
+	        "Alarm_Log_PrcsDB".HMI_Alarm_Log_Trigger := 1;
+	    END_IF;
+	    
+	    IF "Alarm_Log_PrcsDB".Read_Address >= #BufferSize THEN
+	        "Alarm_Log_PrcsDB".Read_Address := 0;
+	    END_IF;
+	    
+	END_IF;
+	
+	IF NOT ("Alarm_Log_PrcsDB".HMI_Alarm_Log_Trigger) THEN
+	    "Alarm_Log_PrcsDB".Mntr_tm := 0;
+	END_IF;
+	
+	IF "Alarm_Log_PrcsDB".Pending_Alarm_LogCnt > 0 AND "Alarm_Log_PrcsDB".HMI_Alarm_Log_Trigger THEN
+	    "Alarm_Log_PrcsDB".Mntr_tm := "Alarm_Log_PrcsDB".Mntr_tm + WORD_TO_INT("@CycleTm_W");
+	    IF "Alarm_Log_PrcsDB".Mntr_tm >= 5000 THEN
+	        "Alarm_Log_PrcsDB".HMI_Alarm_Log_Trigger := 0;
+	        "Alarm_Log_PrcsDB".Dsbl_Trg := True;
+	    END_IF;
+	END_IF;
+	
+	IF "Alarm_Log_PrcsDB".Dsbl_Trg THEN
+	    "Alarm_Log_PrcsDB".Dsbl_Tm := "Alarm_Log_PrcsDB".Dsbl_Tm + WORD_TO_INT("@CycleTm_W");
+	    IF "Alarm_Log_PrcsDB".Dsbl_Tm >= 500 THEN
+	        "Alarm_Log_PrcsDB".Dsbl_Trg := 0;
+	        "Alarm_Log_PrcsDB".HMI_Alarm_Log_Trigger := 1;
+	        "Alarm_Log_PrcsDB".Dsbl_Tm := 0;
+	    END_IF;
+	END_IF;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+END_FUNCTION
+

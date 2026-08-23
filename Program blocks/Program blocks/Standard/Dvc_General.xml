@@ -1,0 +1,1013 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>true</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="UniqID_Row" Datatype="Array[1..10] of Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Subelement Path="1">
+        <StartValue>1</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>6</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>7</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>0</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>0</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>0</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>0</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>0</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>0</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>0</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="DvcInfo" Datatype="Array[1..10] of &quot;@DvcGlbl&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="AutoMan_OP" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="PosReq_OP" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="AlrmRst" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Sim0" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Sim1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Ctrl_b5" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Ctrl_b6" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Ctrl_b7" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="MntrSP" Datatype="Byte">
+            <Subelement Path="1">
+              <StartValue>16#1E</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>16#1E</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>16#1E</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="MntrAct" Datatype="Real">
+            <Subelement Path="1">
+              <StartValue>16#1B</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>16#18</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>16#1E</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Dvc_Sts" Datatype="Byte">
+            <Subelement Path="1">
+              <StartValue>16#07</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>16#07</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>16#07</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>16#00</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Prv_Qpos1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Edg_Qpos1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="QCmd0" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="QCmd1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Fb_Pos0" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Fb_Pos1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Sim_Fb_Pos0" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Sim_Fb_Pos1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Intlk_GoToPos0" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Intlk_GoToPos1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Intlk_AtPos0" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Intlk_AtPos1" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="PosReq_Aut" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="QGr_Err" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Sts_1b6" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="Sts_1b7" Datatype="Bool">
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Intlk_GoTo" Datatype="Array[1..10] of &quot;@Intlk&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Pos0" Datatype="Array[0..7] of Bool" />
+          <Member Name="Pos1" Datatype="Array[0..7] of Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Intlk_At" Datatype="Array[1..10] of &quot;@Intlk&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Pos0" Datatype="Array[0..7] of Bool" />
+          <Member Name="Pos1" Datatype="Array[0..7] of Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="DvcTm_R2W" Datatype="Array[1..10] of Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="DvcTm_W2R" Datatype="Array[1..10] of Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Dvc_MntrTmr" Datatype="Array[1..10] of Real" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Standard</MemoryLayout>
+      <Name>Dvc_General</Name>
+      <Namespace />
+      <Number>11</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

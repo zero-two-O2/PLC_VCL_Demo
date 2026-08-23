@@ -1,0 +1,57 @@
+﻿FUNCTION "GlblDvc_FC" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   VAR_TEMP 
+      Intm : Int;
+      Dvc_UID : Int;
+      Obj_ID : Int;
+      Dvc : Int;
+      chk : Int;
+      i : Int;
+      Val : Int;
+   END_VAR
+
+
+BEGIN
+	IF "GlblDvc_HMI".HmiObjID > 0  THEN //AND"DvcMntr"
+	    #Intm := "GlblDvc_HMI".HmiObjID - 1;
+	    #Dvc_UID := (#Intm / 10) + 1;
+	    #Obj_ID := #Intm MOD 10;
+	    
+	    
+	    CASE #Obj_ID OF
+	        0:  // Statement section case 1
+	            
+	            "GlblDvc_HMI".Dvc[#Dvc_UID].AutoMan_OP := INT_TO_BOOL("GlblDvc_HMI".HmiObjVal);
+	            
+	        1:
+	            "GlblDvc_HMI".Dvc[#Dvc_UID].PosReq_OP := INT_TO_BOOL("GlblDvc_HMI".HmiObjVal);
+	        2:
+	            "GlblDvc_HMI".Dvc[#Dvc_UID].AlrmRst := INT_TO_BOOL("GlblDvc_HMI".HmiObjVal);
+	        3:
+	            "GlblDvc_HMI".Dvc[#Dvc_UID].Sim0 := INT_TO_BOOL("GlblDvc_HMI".HmiObjVal);
+	        4:
+	            "GlblDvc_HMI".Dvc[#Dvc_UID].Sim1 := INT_TO_BOOL("GlblDvc_HMI".HmiObjVal);
+	        5:
+	            "GlblDvc_HMI".Dvc[#Dvc_UID].MntrSP := INT_TO_BYTE("GlblDvc_HMI".HmiObjVal);
+	        ELSE  // Statement section ELSE
+	            ;
+	    END_CASE;
+	
+	END_IF;
+	"GlblDvc_HMI".HmiObjID := 0;
+	
+	FOR #i := 1 TO 10 DO
+	    #Val := "Dvc_General".UniqID_Row[#i];
+	    IF #Val > 0 THEN
+	        "Dvc_General".DvcInfo[#i] := "GlblDvc_HMI".Dvc[#Val];
+	        "Dvc_General".Intlk_GoTo[#i] := "Intlk_DB".Dvc_GoTo[#Val];
+	        "Dvc_General".Intlk_At[#i] := "Intlk_DB".Dvc_At[#Val];
+	        "Dvc_General".DvcTm_R2W[#i] := "Avg_DvcTm".Prcnt_Rst2Wrk[#Val];
+	        "Dvc_General".DvcTm_W2R[#i] := "Avg_DvcTm".Prcnt_Wrk2Rst[#Val];
+	        "Dvc_General".Dvc_MntrTmr[#i] := "GlblDvc_HMI".Dvc[#Val].MntrAct / 1000.0;
+	    END_IF;
+	END_FOR;
+	
+END_FUNCTION
+

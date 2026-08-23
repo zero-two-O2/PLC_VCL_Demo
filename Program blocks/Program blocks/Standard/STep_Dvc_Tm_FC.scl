@@ -1,0 +1,93 @@
+﻿FUNCTION "STep_Dvc_Tm_FC" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      AllDvcRDy : Bool;
+      StepChng : Bool;
+      Step_Num : Int;
+      Rdy : Array[0..63] of Bool;
+      Mask : Array[0..63] of Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      Dvc_Step_Tm : Array[*] of "@Dvc_Step_Tm";
+      Log_Ended : Bool;
+      Initialise_Req : Bool;
+      Ptr : Int;
+      Strt_Ptr : Int;
+      Prv_Rdy : Array[0..63] of Bool;
+   END_VAR
+
+   VAR_TEMP 
+      i : Int;
+      j : Int;
+      Num : Int;
+      Upper_end : Int;
+      Lower_End : Int;
+   END_VAR
+
+
+BEGIN
+	
+	#Upper_end:= UPPER_BOUND(ARR:=#Dvc_Step_Tm, DIM:=1);
+	#Lower_End := LOWER_BOUND(ARR := #Dvc_Step_Tm, DIM := 1);
+	
+	IF #Initialise_Req THEN
+	    FOR #i := 0 TO 20 DO
+	        
+	        #Dvc_Step_Tm[#i].Step_Num := 0;
+	        #Dvc_Step_Tm[#i].Dvc_Num := 16#ff;
+	        #Dvc_Step_Tm[#i].Dvc_Tm := 0.0;
+	        #Dvc_Step_Tm[#i].Calc_Dn := 0;
+	        #Ptr := #Lower_End;
+	        #Strt_Ptr := #Lower_End;
+	   
+	    END_FOR;
+	    #Initialise_Req := 0;
+	    #Log_Ended := 0;
+	END_IF;
+	IF #StepChng THEN
+	    FOR #i := 0 TO 63 DO
+	        #Prv_Rdy[#i] := 1;
+	    END_FOR;
+	    #Strt_Ptr := #Ptr;
+	END_IF;
+	IF NOT #AllDvcRDy AND NOT #Log_Ended THEN
+	    IF #Prv_Rdy <> #Rdy THEN
+	        
+	        FOR #i := 0 TO 63 DO
+	            IF #Mask[#i] AND (#Prv_Rdy[#i] <> #Rdy[#i]) THEN
+	                IF NOT #Rdy[#i] THEN
+	                    #Dvc_Step_Tm[#Ptr].Dvc_Num := #i;
+	                    #Dvc_Step_Tm[#Ptr].Step_Num := #Step_Num;
+	                    #Dvc_Step_Tm[#Ptr].Dvc_Tm := 0;
+	                    #Ptr := #Ptr + 1;
+	                END_IF;
+	            END_IF;
+	        END_FOR;
+	        #Prv_Rdy:= #Rdy;
+	    END_IF;
+	    
+	    FOR #i := #Strt_Ptr TO #Ptr-1 DO
+	        #Num := #Dvc_Step_Tm[#i].Dvc_Num;
+	        IF NOT #Rdy[#Num]   THEN
+	                FOR #j := #Strt_Ptr TO #i-1 DO
+	                    IF #Dvc_Step_Tm[#j].Dvc_Num = #Num  THEN
+	                        #Dvc_Step_Tm[#j].Calc_Dn := 1;
+	                    END_IF;
+	                END_FOR;
+	                IF (#Dvc_Step_Tm[#i].Step_Num = #Step_Num) AND NOT    #Dvc_Step_Tm[#i].Calc_Dn  THEN
+	                    #Dvc_Step_Tm[#i].Dvc_Tm := #Dvc_Step_Tm[#i].Dvc_Tm + "ScanTm_R";
+	              
+	                 END_IF;
+	               END_IF;
+	          END_FOR;
+	END_IF;
+	IF #Ptr >= #Upper_end THEN
+	  
+	    #Log_Ended := 1;
+	END_IF;
+	
+	
+END_FUNCTION
+

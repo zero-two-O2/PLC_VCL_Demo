@@ -1,0 +1,217 @@
+﻿FUNCTION_BLOCK "Machine"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   VAR 
+      stn : "@Machine_Seq";
+      TOFF_1 {InstructionName := 'TOF_TIME'; LibVersion := '1.0'} : TOF_TIME;
+      TON_2 {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      Spare : DWord;
+      Rdy : Array[1..16] of "@Rdy";
+   END_VAR
+
+   VAR_TEMP 
+      i : Int;
+      On_Dely_Enbl : Bool;
+      Alarm : Bool;
+      Idle : Bool;
+      Hold : Bool;
+      Run : Bool;
+      Abort : Bool;
+      Auto : Bool;
+      Rdy2Strt : Bool;
+      Chk : Bool;
+      Prv_Run : Bool;
+      Tst : Bool;
+   END_VAR
+
+
+BEGIN
+	//#On_Dely_Enbl := 1;
+	
+	
+	#Hold := #Run := #Abort := #Alarm := 0;
+	
+	#Auto :=  #Idle := 1;
+	
+	#Prv_Run := #stn.Machine.Run;
+	FOR #i := 1 TO 16 DO
+	    IF #stn.Seq_Mask[#i] THEN
+	        IF #stn.Sts_Seq[#i].DvcFlt THEN
+	            #Alarm := 1;
+	        END_IF;
+	        IF #stn.Sts_Seq[#i].Hold OR (#stn.Sts_Seq[#i]."IdleW/oRdy2Start"  AND NOT #Prv_Run) THEN
+	            #Hold := 1;
+	        END_IF;
+	        IF NOT #stn.Sts_Seq[#i].StepChng AND #stn.Sts_Seq[#i].Auto THEN
+	            #Run := 1;
+	        END_IF;
+	        IF NOT #stn.Sts_Seq[#i].Idle THEN
+	            #Idle := 0;
+	        END_IF;
+	        IF NOT #stn.Sts_Seq[#i].Auto THEN
+	            #Auto := 0;
+	        END_IF;
+	        IF #stn.Sts_Seq[#i].Abort THEN
+	            #Abort := 1;
+	        END_IF;
+	        
+	        
+	        
+	        // IF NOT ((#stn.Seq_Mask[#i] AND NOT (#stn.Sts_Seq[#i].StepChng)) OR NOT (#stn.Seq_Mask[#i])) THEN
+	        //     #On_Dely_Enbl := 0;
+	        // END_IF;
+	      
+	        // IF NOT ((#stn.Seq_Mask[#i] AND NOT (#stn.Sts_Seq[#i].StepChng)) OR NOT (#stn.Seq_Mask[#i])) THEN
+	        //     #Idle := 0;
+	        // END_IF;
+	      
+	        
+	        // IF NOT ((#stn.Seq_Mask[#i] AND (#stn.Sts_Seq[#i].Run OR (#stn.Sts_Seq[#i].Idle AND #stn.Sts_Seq[#i].Rdy2Strt))) OR NOT (#stn.Seq_Mask[#i])) THEN
+	        //     #Run := 0;
+	        // END_IF;
+	        
+	    
+	        // IF NOT ((#stn.Seq_Mask[#i] AND #stn.Sts_Seq[#i].Idle AND #stn.Sts_Seq[#i].Rdy2Strt) OR NOT (#stn.Seq_Mask[#i])) THEN
+	        //     #Rdy2Strt := 0;
+	        // END_IF;
+	    END_IF;
+	END_FOR;
+	
+	// IF NOT #Run AND #Prv_Run THEN
+	//     #Run := 1;
+	//     #Idle := 0;
+	// END_IF;
+	
+	#TOFF_1(IN:=#Run,PT:=t#5s);
+	
+	//#stn.Alarm := #Alarm;
+	//#Chk := (#Idle OR #TON_1.Q) AND NOT (#Alarm);
+	
+	//#TON_2(IN:=#Chk,
+	  //     PT:=t#10s);
+	
+	//#stn.Idle := #TON_2.Q;
+	
+	//#stn.Hold := #Hold AND NOT (#stn.Idle) AND NOT (#stn.Alarm);
+	//#stn.Run := #Run AND NOT (#stn.Idle) AND NOT (#stn.Alarm);
+	
+	IF #Auto AND NOT (#stn.Fp_1) THEN
+	    #stn.Auto_Man := 1;
+	END_IF;
+	#stn.Fp_1 := #Auto;
+	
+	//#stn.RdyToStrt := #Rdy2Strt;
+	
+	#stn.RedLamp := #stn.AmberLamp := #stn.GreenLamp := 0;
+	#stn.Machine.Idle :=#stn.Machine.Run := #stn.Machine.Hold :=#stn.Machine.Alarm := #stn.Machine.Abort:=0;
+	#stn.Idle := #stn.Run := #stn.Hold := #stn.Alarm := #stn.Abort := 0;
+	
+	
+	IF #Alarm THEN
+	    #stn.RedLamp := #stn.Machine.Alarm := #stn.Alarm := 1;
+	ELSIF #stn.Warning THEN
+	    #stn.RedLamp := "@Pulse_2S";
+	    #stn.Machine.Hold := #stn.Hold := 1;
+	ELSIF #Abort THEN
+	    #stn.Abort := #stn.Machine.Abort := 1;
+	ELSIF #TOFF_1.Q THEN
+	    #stn.Run := #stn.Machine.Run := #stn.GreenLamp := 1;
+	ELSIF #Idle THEN
+	    #stn.AmberLamp := #stn.Idle := #stn.Machine.Idle := 1;
+	ELSIF #Hold THEN
+	    #stn.AmberLamp := "@Pulse_1S";
+	    #stn.Machine.Hold := #stn.Hold := 1;
+	END_IF;
+	
+	#stn.Buzzer := #stn.RedLamp AND NOT #stn.Hooter_OFF;
+	IF NOT #stn.RedLamp THEN
+	    #stn.Hooter_OFF := 0;
+	END_IF;
+	
+	IF "GlblSeq_HMI".Seq[0].Strt_Req THEN
+	    #stn.Strt_Req := 1;
+	END_IF;
+	IF "GlblSeq_HMI".Seq[0].Pause_Req THEN
+	    #stn.Pause_Req := 1;
+	END_IF;
+	IF "GlblSeq_HMI".Seq[0].Cntn_Req THEN
+	    #stn.Cntn_Req := 1;
+	END_IF;
+	IF "GlblSeq_HMI".Seq[0].Abrt_Req THEN
+	    #stn.Abrt_Req := 1;
+	END_IF;
+	IF "GlblSeq_HMI".Seq[0].Rst_Req THEN
+	    #stn.Rst_Req := 1;
+	END_IF;
+	
+	IF "GlblSeq_HMI".Seq[0].Auto_Man <> "GlblSeq_HMI".Seq[0].Prv_AutReq THEN
+	    #stn.Auto_Man := "GlblSeq_HMI".Seq[0].Auto_Man;
+	END_IF;
+	"GlblSeq_HMI".Seq[0].Prv_AutReq := "GlblSeq_HMI".Seq[0].Auto_Man;
+	
+	"GlblSeq_HMI".Seq[0].Strt_Req := 0;
+	"GlblSeq_HMI".Seq[0].Pause_Req := 0;
+	"GlblSeq_HMI".Seq[0].Cntn_Req := 0;
+	"GlblSeq_HMI".Seq[0].Abrt_Req := 0;
+	"GlblSeq_HMI".Seq[0].Rst_Req := 0;
+	
+	
+	IF #stn.Prv_StrtReq AND #stn.Strt_Req THEN
+	    #stn.Strt_Req := 0;
+	END_IF;
+	IF #stn.Prv_PauseReq AND #stn.Pause_Req THEN
+	    #stn.Pause_Req := 0;
+	END_IF;
+	IF #stn.Prv_CntnReq AND #stn.Cntn_Req THEN
+	    #stn.Cntn_Req := 0;
+	END_IF;
+	IF #stn.Prv_RstReq AND #stn.Rst_Req THEN
+	    #stn.Rst_Req := 0;
+	END_IF;
+	IF #stn.Prv_AbrtReq AND #stn.Abrt_Req THEN
+	    #stn.Abrt_Req := 0;
+	END_IF;
+	
+	
+	
+	#stn.Mode_Chnge := #stn.Auto_Man AND NOT (#stn.Prv_AutReq) OR (#stn.Prv_AutReq AND NOT (#stn.Auto_Man)) OR #stn.Aut_Grp;
+	#stn.Prv_AutReq := #stn.Auto_Man;
+	#stn.Aut_Mode := #stn.Auto_Man;
+	#stn.Prv_StrtReq := #stn.Strt_Req;
+	#stn.Prv_PauseReq := #stn.Pause_Req;
+	#stn.Prv_CntnReq := #stn.Cntn_Req;
+	#stn.Prv_AbrtReq := #stn.Abrt_Req;
+	#stn.Prv_RstReq := #stn.Rst_Req;
+	// #stn.Machine.Idle := #stn.Idle;
+	// #stn.Machine.Run := #stn.Run;
+	// #stn.Machine.Hold := #stn.Hold;
+	// #stn.Machine.Alarm := #stn.Alarm;
+	// #stn.Machine.Abort := #stn.Abort;
+	// #stn.Machine."IdleW/oRdy2Start" := #stn.Idle AND NOT (#stn.RdyToStrt);
+	// IF #stn.Machine."IdleW/oRdy2Start" THEN
+	//     #stn.Machine.Idle := 0;
+	// END_IF;
+	#stn.Machine.Auto := #stn.Auto_Man AND NOT (#stn.InchEnbl_Req);
+	#stn.Machine.SemiAuto := #stn.Auto_Man AND #stn.InchEnbl_Req;
+	#stn.Machine.Manual := NOT(#stn.Auto_Man);
+	
+	
+	IF #stn.Alarm OR #stn.Idle THEN
+	    #TON_2(IN := 1,
+	           PT := t#60s);
+	END_IF;
+	IF #TON_2.Q AND NOT #stn.Tmp_Bckp_DB THEN
+	    #stn.Bckp_Databse := 1;
+	END_IF;
+	#stn.Tmp_Bckp_DB := #TON_2.Q;
+	
+	
+	"GlblSeq_HMI".Seq[0].Auto_Man := #stn.Auto_Man;
+	
+	
+	
+	        
+	
+	   
+END_FUNCTION_BLOCK
+

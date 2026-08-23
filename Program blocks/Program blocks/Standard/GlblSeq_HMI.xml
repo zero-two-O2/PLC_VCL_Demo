@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>true</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="Seq_ID" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Obj_ID" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Obj_Val" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Seq_Sts_HMI" Datatype="&quot;@Std_SEQ_64&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Idle" Datatype="Bool" />
+          <Member Name="Run" Datatype="Bool" />
+          <Member Name="Hold" Datatype="Bool" />
+          <Member Name="Alarm" Datatype="Bool" />
+          <Member Name="Abort" Datatype="Bool" />
+          <Member Name="Bgn_Idle" Datatype="Bool" />
+          <Member Name="Bgn_Run" Datatype="Bool" />
+          <Member Name="Bgn_Hold" Datatype="Bool" />
+          <Member Name="Bgn_Alarm" Datatype="Bool" />
+          <Member Name="Bgn_Abort" Datatype="Bool" />
+          <Member Name="End_Idle" Datatype="Bool" />
+          <Member Name="End_Run" Datatype="Bool" />
+          <Member Name="End_Hold" Datatype="Bool" />
+          <Member Name="End_Alarm" Datatype="Bool" />
+          <Member Name="End_Abort" Datatype="Bool" />
+          <Member Name="RdyToStrt" Datatype="Bool" />
+          <Member Name="Strt_Req" Datatype="Bool" />
+          <Member Name="Pause_Req" Datatype="Bool" />
+          <Member Name="Cntn_Req" Datatype="Bool" />
+          <Member Name="Abrt_Req" Datatype="Bool" />
+          <Member Name="Rst_Req" Datatype="Bool" />
+          <Member Name="InchEnbl_Req" Datatype="Bool" />
+          <Member Name="InchNxt_Req" Datatype="Bool" />
+          <Member Name="InchPrv_Req" Datatype="Bool" />
+          <Member Name="CyclExeqEnbl" Datatype="Bool" />
+          <Member Name="DvcFlt" Datatype="Bool" />
+          <Member Name="AllDvcRdy" Datatype="Bool" />
+          <Member Name="Intlk_Strt" Datatype="Bool" />
+          <Member Name="Intlk_Run" Datatype="Bool" />
+          <Member Name="Flt_Intlk_Run" Datatype="Bool" />
+          <Member Name="Seq_ON" Datatype="Bool" />
+          <Member Name="Auto_Man" Datatype="Bool" />
+          <Member Name="GoTo_Enbl" Datatype="Bool" />
+          <Member Name="Seq_StepChng" Datatype="Bool" />
+          <Member Name="Step_Cmpltd" Datatype="Bool" />
+          <Member Name="Seq_Flt" Datatype="Bool" />
+          <Member Name="Glbl_Rst" Datatype="Bool" />
+          <Member Name="Rst_Ltch" Datatype="Bool" />
+          <Member Name="Prv_AutReq" Datatype="Bool" />
+          <Member Name="Aut_Grp" Datatype="Bool" />
+          <Member Name="Chk_AutoMan_Req" Datatype="Bool" />
+          <Member Name="Spare1" Datatype="Bool" />
+          <Member Name="Spare2" Datatype="Bool" />
+          <Member Name="Spare3" Datatype="Bool" />
+          <Member Name="Spare4" Datatype="Bool" />
+          <Member Name="EndOfCycl" Datatype="Bool" />
+          <Member Name="StrtOfCycl" Datatype="Bool" />
+          <Member Name="Bgn_StpCmplt" Datatype="Bool" />
+          <Member Name="GoTo_Val" Datatype="Int" />
+          <Member Name="StepNum" Datatype="Int" />
+          <Member Name="LmtStep" Datatype="Int" />
+          <Member Name="Step_Strt" Datatype="Int" />
+          <Member Name="Step_End" Datatype="Int" />
+          <Member Name="Step_Tmr" Datatype="DInt" />
+          <Member Name="Seq_Tmr" Datatype="DInt" />
+          <Member Name="Prv_Seq_Tmr" Datatype="DInt" />
+          <Member Name="SP_DB" Datatype="Int" />
+          <Member Name="Mask_DB" Datatype="Int" />
+          <Member Name="Log_DB" Datatype="Int" />
+          <Member Name="Tmr_DB" Datatype="Int" />
+          <Member Name="MasterSeq_DBNo" Datatype="Int" />
+          <Member Name="Tmr_Rdy" Datatype="Bool" />
+          <Member Name="Mode_Chnge" Datatype="Bool" />
+          <Member Name="Aut_Mode" Datatype="Bool" />
+          <Member Name="Dvc_Rst" Datatype="Bool" />
+          <Member Name="Dvc_Sim" Datatype="Bool" />
+          <Member Name="Dvc_Man" Datatype="Bool" />
+          <Member Name="Dvc_QGrErr" Datatype="Bool" />
+          <Member Name="SeqStn_No" Datatype="Byte" />
+          <Member Name="Dvc_Mask" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_Req" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_Flt" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_Rdy" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_AutReqSts" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_ManReqSts" Datatype="Array[0..63] of Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Seq" Datatype="Array[0..16] of &quot;@Std_SEQ_64&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Idle" Datatype="Bool" />
+          <Member Name="Run" Datatype="Bool" />
+          <Member Name="Hold" Datatype="Bool" />
+          <Member Name="Alarm" Datatype="Bool" />
+          <Member Name="Abort" Datatype="Bool" />
+          <Member Name="Bgn_Idle" Datatype="Bool" />
+          <Member Name="Bgn_Run" Datatype="Bool" />
+          <Member Name="Bgn_Hold" Datatype="Bool" />
+          <Member Name="Bgn_Alarm" Datatype="Bool" />
+          <Member Name="Bgn_Abort" Datatype="Bool" />
+          <Member Name="End_Idle" Datatype="Bool" />
+          <Member Name="End_Run" Datatype="Bool" />
+          <Member Name="End_Hold" Datatype="Bool" />
+          <Member Name="End_Alarm" Datatype="Bool" />
+          <Member Name="End_Abort" Datatype="Bool" />
+          <Member Name="RdyToStrt" Datatype="Bool" />
+          <Member Name="Strt_Req" Datatype="Bool" />
+          <Member Name="Pause_Req" Datatype="Bool" />
+          <Member Name="Cntn_Req" Datatype="Bool" />
+          <Member Name="Abrt_Req" Datatype="Bool" />
+          <Member Name="Rst_Req" Datatype="Bool" />
+          <Member Name="InchEnbl_Req" Datatype="Bool" />
+          <Member Name="InchNxt_Req" Datatype="Bool" />
+          <Member Name="InchPrv_Req" Datatype="Bool" />
+          <Member Name="CyclExeqEnbl" Datatype="Bool" />
+          <Member Name="DvcFlt" Datatype="Bool" />
+          <Member Name="AllDvcRdy" Datatype="Bool" />
+          <Member Name="Intlk_Strt" Datatype="Bool" />
+          <Member Name="Intlk_Run" Datatype="Bool" />
+          <Member Name="Flt_Intlk_Run" Datatype="Bool" />
+          <Member Name="Seq_ON" Datatype="Bool" />
+          <Member Name="Auto_Man" Datatype="Bool" />
+          <Member Name="GoTo_Enbl" Datatype="Bool" />
+          <Member Name="Seq_StepChng" Datatype="Bool" />
+          <Member Name="Step_Cmpltd" Datatype="Bool" />
+          <Member Name="Seq_Flt" Datatype="Bool" />
+          <Member Name="Glbl_Rst" Datatype="Bool" />
+          <Member Name="Rst_Ltch" Datatype="Bool" />
+          <Member Name="Prv_AutReq" Datatype="Bool" />
+          <Member Name="Aut_Grp" Datatype="Bool" />
+          <Member Name="Chk_AutoMan_Req" Datatype="Bool" />
+          <Member Name="Spare1" Datatype="Bool" />
+          <Member Name="Spare2" Datatype="Bool" />
+          <Member Name="Spare3" Datatype="Bool" />
+          <Member Name="Spare4" Datatype="Bool" />
+          <Member Name="EndOfCycl" Datatype="Bool" />
+          <Member Name="StrtOfCycl" Datatype="Bool" />
+          <Member Name="Bgn_StpCmplt" Datatype="Bool" />
+          <Member Name="GoTo_Val" Datatype="Int" />
+          <Member Name="StepNum" Datatype="Int" />
+          <Member Name="LmtStep" Datatype="Int" />
+          <Member Name="Step_Strt" Datatype="Int" />
+          <Member Name="Step_End" Datatype="Int" />
+          <Member Name="Step_Tmr" Datatype="DInt" />
+          <Member Name="Seq_Tmr" Datatype="DInt" />
+          <Member Name="Prv_Seq_Tmr" Datatype="DInt" />
+          <Member Name="SP_DB" Datatype="Int" />
+          <Member Name="Mask_DB" Datatype="Int" />
+          <Member Name="Log_DB" Datatype="Int" />
+          <Member Name="Tmr_DB" Datatype="Int" />
+          <Member Name="MasterSeq_DBNo" Datatype="Int" />
+          <Member Name="Tmr_Rdy" Datatype="Bool" />
+          <Member Name="Mode_Chnge" Datatype="Bool" />
+          <Member Name="Aut_Mode" Datatype="Bool" />
+          <Member Name="Dvc_Rst" Datatype="Bool" />
+          <Member Name="Dvc_Sim" Datatype="Bool" />
+          <Member Name="Dvc_Man" Datatype="Bool" />
+          <Member Name="Dvc_QGrErr" Datatype="Bool" />
+          <Member Name="SeqStn_No" Datatype="Byte" />
+          <Member Name="Dvc_Mask" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_Req" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_Flt" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_Rdy" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_AutReqSts" Datatype="Array[0..63] of Bool" />
+          <Member Name="Dvc_ManReqSts" Datatype="Array[0..63] of Bool" />
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Standard</MemoryLayout>
+      <Name>GlblSeq_HMI</Name>
+      <Namespace />
+      <Number>3</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <DBAccessibleFromOPCUA>true</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="HmiObjID" Datatype="Int" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="HmiObjVal" Datatype="Int" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Dvc" Datatype="Array[1..40] of &quot;@DvcGlbl&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="AutoMan_OP" Datatype="Bool" />
+          <Member Name="PosReq_OP" Datatype="Bool" />
+          <Member Name="AlrmRst" Datatype="Bool" />
+          <Member Name="Sim0" Datatype="Bool" />
+          <Member Name="Sim1" Datatype="Bool" />
+          <Member Name="Ctrl_b5" Datatype="Bool" />
+          <Member Name="Ctrl_b6" Datatype="Bool" />
+          <Member Name="Ctrl_b7" Datatype="Bool" />
+          <Member Name="MntrSP" Datatype="Byte" />
+          <Member Name="MntrAct" Datatype="Real" />
+          <Member Name="Dvc_Sts" Datatype="Byte" />
+          <Member Name="Prv_Qpos1" Datatype="Bool" />
+          <Member Name="Edg_Qpos1" Datatype="Bool" />
+          <Member Name="QCmd0" Datatype="Bool" />
+          <Member Name="QCmd1" Datatype="Bool" />
+          <Member Name="Fb_Pos0" Datatype="Bool" />
+          <Member Name="Fb_Pos1" Datatype="Bool" />
+          <Member Name="Sim_Fb_Pos0" Datatype="Bool" />
+          <Member Name="Sim_Fb_Pos1" Datatype="Bool" />
+          <Member Name="Intlk_GoToPos0" Datatype="Bool" />
+          <Member Name="Intlk_GoToPos1" Datatype="Bool" />
+          <Member Name="Intlk_AtPos0" Datatype="Bool" />
+          <Member Name="Intlk_AtPos1" Datatype="Bool" />
+          <Member Name="PosReq_Aut" Datatype="Bool" />
+          <Member Name="QGr_Err" Datatype="Bool" />
+          <Member Name="Sts_1b6" Datatype="Bool" />
+          <Member Name="Sts_1b7" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Standard</MemoryLayout>
+      <Name>GlblDvc_HMI</Name>
+      <Namespace />
+      <Number>53</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>
